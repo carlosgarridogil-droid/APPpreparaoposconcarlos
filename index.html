@@ -2011,6 +2011,7 @@
       const OFFICIAL_TOPICS = [
         {
           num: 1,
+          videoId: "1838UI8iICStbIplrOm8jNpNHnfVvjrf7",
           title: "Características básicas del desarrollo psicoevolutivo de los niños y niñas de los seis a los doce años. Aspectos cognitivos, motrices, afectivos y sociales. Implicaciones en el proceso educativo y de enseñanza-aprendizaje.",
           hasContent: true,
           hook: "Viaje transformador de 'Jumanji (1995)': cada reto evolutivo exige nuevas estrategias.",
@@ -2025,6 +2026,7 @@
         },
         {
           num: 2,
+          videoId: "19fS2P03KEj_9J209HY4zFqIGivu82ubv",
           title: "La concreción de los currículos en el marco del Proyecto Educativo del Centro. Programación docente para dar respuesta a las distintas necesidades del alumnado: principios pedagógicos que deben tenerse en cuenta, estrategias para su elaboración en el ciclo, curso y aula. Coordinación docente.",
           hasContent: true,
           hook: "Secuenciación del ADN curricular en 'Parque Jurásico (1993)' para evitar el caos educativo.",
@@ -2038,6 +2040,7 @@
         },
         {
           num: 3,
+          videoId: "1ufIQC7rOPMGN1LfOVZCWfZMxDfDniOG6",
           title: "La tutoría en la Educación Primaria. Apoyo y orientación en el proceso de aprendizaje. Colaboración con las familias. Funciones del tutor en relación con el equipo docente y otros profesionales. El Plan de Acción Tutorial. Propuestas de acción tutorial.",
           hasContent: true,
           hook: "La brújula interna de 'Hook (1991)' que orienta el vuelo autónomo del alumnado.",
@@ -2051,6 +2054,7 @@
         },
         {
           num: 4,
+          videoId: "1PQwG_Jlhpci6P522LdOAaKmUuQ_kcMPi",
           title: "La atención a la diversidad del alumnado. Principios y estrategias. Medidas organizativas, curriculares y didácticas. Alumnado con necesidad específica de apoyo educativo. Medidas educativas específicas.",
           hasContent: true,
           hook: "'Mighty Ducks / Somos los mejores (1992)': los patos vuelan juntos sumando cada talento.",
@@ -2077,6 +2081,7 @@
         },
         {
           num: 6,
+          videoId: "1LYXB1zyl6hr1M08AWbCzZm33_a7SNuU3",
           title: "Las Tecnologías de la Información y la Comunicación. Intervención educativa para su uso y aplicación en las diferentes áreas de conocimiento.",
           hasContent: true,
           hook: "De las TIC a las TAC y TEP en la Transformación Digital Educativa (TDE) y Código Escuela 4.0.",
@@ -2090,6 +2095,7 @@
         },
         {
           num: 7,
+          videoId: "1bUuWBrqzevJxPOh2Spcr_GyBnjLQnLmJ",
           title: "El área de Conocimiento del Medio Natural, Social y Cultural en la Educación Primaria: enfoque, características y propuestas de intervención educativa. Contribución del área al desarrollo de las competencias básicas. Objetivos, contenidos y criterios de evaluación: aspectos más relevantes. Relación con otras áreas del currículo.",
           hasContent: true,
           hook: "Laboratorio de indagación viva y compromiso ecosocial conectado con el patrimonio andaluz.",
@@ -2825,7 +2831,7 @@
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                   <span style="padding:3px 8px;border-radius:8px;background:var(--emerald-700);color:#ffffff;font-size:10px;font-weight:800;">Tema ${t.num}</span>
-                  ${t.hasContent ? '<span style="font-size:9.5px;font-weight:800;color:var(--emerald-700);background:var(--emerald-50);padding:2px 8px;border-radius:999px;">Resumen disponible</span>' : ''}
+                  ${t.hasContent ? '<span style="font-size:9.5px;font-weight:800;color:var(--emerald-700);background:var(--emerald-50);padding:2px 8px;border-radius:999px;">Resumen disponible</span>' : ''}${t.videoId ? '<span style="font-size:9.5px;font-weight:800;color:#b45309;background:var(--amber-100);padding:2px 8px;border-radius:999px;">🎬 Vídeo</span>' : ''}
                 </div>
                 ${badge}
               </div>
@@ -2917,8 +2923,20 @@
       function openTopicDetailModal(topicNum) {
         const t = OFFICIAL_TOPICS.find(item => item.num === topicNum);
         if (!t) return;
+        const videoBlock = t.videoId ? `
+          <div style="padding:10px 12px;border-radius:16px;background:var(--slate-900);color:#ffffff;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <span style="font-size:11px;font-weight:800;color:#fde68a;">🎥 Vídeo-resumen Tema ${t.num}</span>
+              <a href="https://drive.google.com/file/d/${t.videoId}/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="font-size:10.5px;font-weight:800;color:#6ee7b7;text-decoration:underline;">Abrir en Drive ↗</a>
+            </div>
+            <div style="position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000000;">
+              <iframe src="https://drive.google.com/file/d/${t.videoId}/preview" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
+            </div>
+          </div>
+        ` : '';
         if (t.hasContent) {
           openModal(`Tema ${t.num} · Síntesis Tribunal`, `
+            ${videoBlock}
             <div style="padding:10px 12px;border-radius:14px;background:var(--amber-50);border:1px solid #fde68a;color:#78350f;font-size:11px;">
               🎬 <strong>Gancho de apertura:</strong> ${t.hook}
             </div>
@@ -2938,6 +2956,7 @@
           `);
         } else {
           openModal(`Tema ${t.num} · Temario Oficial`, `
+            ${videoBlock}
             <p style="font-weight:700;color:var(--slate-800);">${t.title}</p>
             <div style="padding:10px 12px;border-radius:14px;background:var(--slate-50);border:1px solid var(--slate-200);font-size:11px;color:var(--slate-600);">
               Este tema forma parte de los 25 temas oficiales de Educación Primaria (Orden de 9 de septiembre de 1993). Puedes marcar su estado de estudio en tu seguimiento y vincularlo con el <strong>RD 157/2022</strong>, el <strong>Decreto 101/2023</strong> y la <strong>Orden de 30 de mayo de 2023</strong>.
